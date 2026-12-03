@@ -46,6 +46,7 @@ class PublisherRuntimeHeartbeatReporter:
         default=WorkerRuntimeState.STARTING,
     )
     _last_error: tuple[str, str] | None = field(init=False, default=None)
+    _degraded_by_discovery: bool = field(init=False, default=False)
     _current_ingestion_uuid: UUID | None = field(init=False, default=None)
     _last_recorded_monotonic: float | None = field(init=False, default=None)
 
@@ -64,6 +65,7 @@ class PublisherRuntimeHeartbeatReporter:
         if not isinstance(state, WorkerRuntimeState):
             raise TypeError("state must be a WorkerRuntimeState")
         self._state = state
+        self._degraded_by_discovery = False
         if state in {
             WorkerRuntimeState.STARTING,
             WorkerRuntimeState.RUNNING,
@@ -84,7 +86,10 @@ class PublisherRuntimeHeartbeatReporter:
         """Translate one sanitized publisher boundary to a heartbeat."""
         if isinstance(outcome, IdleOutcome):
             self._current_ingestion_uuid = None
-            self.pulse_if_due()
+            if outcome.inbox_checked and self._degraded_by_discovery:
+                self.record_state(WorkerRuntimeState.RUNNING)
+            else:
+                self.pulse_if_due()
             return
         if isinstance(outcome, DiscoveryRetryOutcome | RetryScheduledOutcome):
             self._state = WorkerRuntimeState.DEGRADED
@@ -106,6 +111,7 @@ class PublisherRuntimeHeartbeatReporter:
             self._current_ingestion_uuid = None
         else:  # pragma: no cover - exhaustively typed
             raise AssertionError("unsupported publisher outcome")
+        self._degraded_by_discovery = isinstance(outcome, DiscoveryRetryOutcome)
         self._record()
 
     def pulse_if_due(self) -> bool:

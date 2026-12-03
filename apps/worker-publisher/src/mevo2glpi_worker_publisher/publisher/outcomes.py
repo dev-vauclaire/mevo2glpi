@@ -43,9 +43,10 @@ class PublisherFailure:
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class IdleOutcome:
-    """Report that no persisted message is currently eligible."""
+    """Report no eligible message and whether Inbox discovery succeeded."""
 
     wait_seconds: float
+    inbox_checked: bool = False
     status: PublisherRunStatus = field(init=False, default=PublisherRunStatus.IDLE)
 
     def __post_init__(self) -> None:

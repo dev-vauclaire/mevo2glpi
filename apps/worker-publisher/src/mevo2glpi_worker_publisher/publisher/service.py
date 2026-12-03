@@ -159,8 +159,11 @@ class PublisherWorker:
             if discovery_outcome is not None:
                 return discovery_outcome
             acquisition = self._lifecycle.resume_or_claim_next(self._current_time())
-        if acquisition is None:
-            return IdleOutcome(wait_seconds=self._poll_interval_seconds)
+            if acquisition is None:
+                return IdleOutcome(
+                    wait_seconds=self._poll_interval_seconds,
+                    inbox_checked=True,
+                )
 
         ingestion = acquisition.ingestion
         self._on_ingestion_started(ingestion.uuid)
