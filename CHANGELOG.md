@@ -5,6 +5,20 @@ Ce fichier recense les changements fonctionnels et opérationnels destinés aux
 par les tags Git immuables `vX.Y.Z` ; les versions `0.1.0` des packages Python
 sont des métadonnées internes au workspace et ne constituent pas des releases.
 
+## v0.13.1 — 2026-12-03
+
+### Corrigé
+
+- après une erreur temporaire de lecture de la boîte via Microsoft Graph, le
+  publisher revient à `running` dès le premier sondage réussi, même si la boîte
+  est vide, et efface l'erreur affichée sur le dashboard.
+
+### Modifié
+
+- les guides de déploiement local et de production sont réorganisés par étape
+  dans `docs/deploy/` ;
+- la feuille de route du projet est mise à jour.
+
 ## v0.13.0 — 2026-11-16
 
 ### Ajouté
