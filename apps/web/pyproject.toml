@@ -23,5 +23,5 @@ mevo2glpi-web = "mevo2glpi_web.application:main"
 mevo2glpi-web-users = "mevo2glpi_web.auth.cli:main"
 
 [build-system]
-requires = ["uv_build>=0.10.11,<0.11.0"]
+requires = ["uv_build>=0.10.11,<0.14.0"]
 build-backend = "uv_build"
