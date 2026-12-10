@@ -15,5 +15,5 @@ mevo2glpi-microsoft-graph-simulator = "mevo2glpi_microsoft_graph_simulator.appli
 mevo2glpi-microsoft-graph-simulator-admin = "mevo2glpi_microsoft_graph_simulator.admin:main"
 
 [build-system]
-requires = ["uv_build>=0.10.11,<0.11.0"]
+requires = ["uv_build>=0.10.11,<0.14.0"]
 build-backend = "uv_build"
